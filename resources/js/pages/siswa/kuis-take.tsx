@@ -1,4 +1,3 @@
-
 import { Head, router } from '@inertiajs/react';
 import { Bot, ShieldAlert } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
@@ -80,10 +79,7 @@ export default function SiswaKuisTake({
             submit();
         };
 
-        document.addEventListener(
-            'visibilitychange',
-            handleVisibilityChange,
-        );
+        document.addEventListener('visibilitychange', handleVisibilityChange);
 
         window.addEventListener('blur', handleWindowBlur);
 
@@ -118,11 +114,10 @@ export default function SiswaKuisTake({
                     <ShieldAlert className="text-destructive mt-0.5 size-5 shrink-0" />
 
                     <p className="text-destructive text-sm">
-                        Jangan berpindah tab atau membuka aplikasi lain
-                        selama mengerjakan kuis. Jika halaman menjadi
-                        tidak terlihat, kuis akan otomatis dikumpulkan.
-                        Soal yang belum dijawab akan dianggap
-                        "Tidak ada jawaban.".
+                        Jangan berpindah tab atau membuka aplikasi lain selama
+                        mengerjakan kuis. Jika halaman menjadi tidak terlihat,
+                        kuis akan otomatis dikumpulkan. Soal yang belum dijawab
+                        akan dianggap "Tidak ada jawaban.".
                     </p>
                 </div>
 
@@ -204,9 +199,9 @@ export default function SiswaKuisTake({
                         </p>
 
                         <p className="text-muted-foreground mt-1 max-w-xs text-sm">
-                            AI sedang membaca jawabanmu untuk bahan
-                            pertimbangan guru. Skor akan muncul setelah
-                            guru menilai. Mohon tunggu sebentar.
+                            AI sedang membaca jawabanmu untuk bahan pertimbangan
+                            guru. Skor akan muncul setelah guru menilai. Mohon
+                            tunggu sebentar.
                         </p>
                     </div>
                 </div>

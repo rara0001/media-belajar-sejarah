@@ -31,8 +31,13 @@ jobs:
         with:
           node-version: '22'
 
-      - name: Setup Application
-        run: composer setup
+      - name: Install Dependencies
+        run: composer install --no-interaction --prefer-dist
+
+      - name: Build Frontend
+        run: |
+          npm install
+          npm run build
 
       - name: Run CI Checks
         run: composer ci:check

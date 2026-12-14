@@ -65,7 +65,7 @@ class RiwayatController extends Controller
         ]);
     }
 
-   public function update(Request $request, int $idUser, int $idModul): RedirectResponse
+    public function update(Request $request, int $idUser, int $idModul): RedirectResponse
     {
         // Each soal is worth at most 5 points.
         // Final score = total score of all soal x 4.
@@ -86,7 +86,7 @@ class RiwayatController extends Controller
         DB::transaction(function () use ($rows, $validated) {
             foreach ($rows as $row) {
                 $row->update([
-                    'skor' => $validated['skor'][$row->id_kuis]
+                    'skor' => $validated['skor'][$row->id_kuis],
                 ]);
             }
         });
@@ -99,7 +99,7 @@ class RiwayatController extends Controller
 
         Inertia::flash('toast', [
             'type' => 'success',
-            'message' => 'Skor berhasil disimpan.'
+            'message' => 'Skor berhasil disimpan.',
         ]);
 
         return back();

@@ -21,7 +21,7 @@ class OllamaGradingService implements GradingService
 
         $endpoint = str_ends_with($baseUrl, '/chat/completions')
             ? $baseUrl
-            : $baseUrl . '/chat/completions';
+            : $baseUrl.'/chat/completions';
 
         $payload = [
             'model' => config('services.ollama.model'),
@@ -82,7 +82,7 @@ class OllamaGradingService implements GradingService
 
                 $lastException = new RuntimeException(
                     'Respons NVIDIA kosong. Finish reason: '
-                    . ($finishReason ?? 'unknown')
+                    .($finishReason ?? 'unknown')
                 );
 
                 Log::warning('Penilaian AI NVIDIA menghasilkan respons kosong.', [
@@ -108,8 +108,8 @@ class OllamaGradingService implements GradingService
 
         throw new RuntimeException(
             'Penilaian AI NVIDIA gagal setelah '
-            . self::MAX_ATTEMPTS
-            . ' percobaan.',
+            .self::MAX_ATTEMPTS
+            .' percobaan.',
             0,
             $lastException
         );

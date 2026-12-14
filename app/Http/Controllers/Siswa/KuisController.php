@@ -93,8 +93,11 @@ class KuisController extends Controller
             'jawaban.*' => ['nullable', 'string'],
         ]);
 
-        $jawaban = collect($validated['jawaban'] ?? [])
-            ->map(function ($value) {
+        /** @var array<int|string, string|null> $rawJawaban */
+        $rawJawaban = $validated['jawaban'] ?? [];
+
+        $jawaban = collect($rawJawaban)
+            ->map(function (?string $value): string {
                 $value = trim((string) $value);
 
                 return $value === ''
