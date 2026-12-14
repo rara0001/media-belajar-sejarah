@@ -1,10 +1,4 @@
-import {
-    GraduationCap,
-    Info,
-    Lightbulb,
-    Sparkles,
-    Target,
-} from 'lucide-react';
+import { GraduationCap, Info, Lightbulb, Sparkles, Target } from 'lucide-react';
 import developerPhoto from '@/assets/developer-photo.jpg';
 import { Button } from '@/components/ui/button';
 import {
@@ -47,7 +41,7 @@ export function DeveloperInfoDialog() {
                 {/* Scattered decorative blobs instead of a solid banner */}
                 <div className="absolute -top-10 -left-10 size-32 rounded-full bg-blue-400/20 blur-3xl dark:bg-blue-500/10" />
                 <div className="absolute -top-8 -right-12 size-32 rounded-full bg-amber-300/25 blur-3xl dark:bg-amber-400/10" />
-                <div className="bg-emerald-300/15 absolute right-10 bottom-0 size-24 rounded-full blur-3xl dark:bg-emerald-400/10" />
+                <div className="absolute right-10 bottom-0 size-24 rounded-full bg-emerald-300/15 blur-3xl dark:bg-emerald-400/10" />
 
                 <div className="relative flex flex-col items-center text-center">
                     {/* Tilted photo card */}

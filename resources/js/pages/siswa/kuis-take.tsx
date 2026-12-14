@@ -25,13 +25,15 @@ export default function SiswaKuisTake({
 }) {
     const [jawaban, setJawaban] = useState<Record<number, string>>({});
     const [submitting, setSubmitting] = useState(false);
+
     const jawabanRef = useRef(jawaban);
     const submittedRef = useRef(false);
+
+    jawabanRef.current = jawaban;
+
     const terjawab = soal.filter((item) =>
         (jawaban[item.id] ?? '').trim(),
     ).length;
-
-    jawabanRef.current = jawaban;
 
     const submit = () => {
         if (submittedRef.current) {
@@ -41,9 +43,21 @@ export default function SiswaKuisTake({
         submittedRef.current = true;
         setSubmitting(true);
 
+        // Pastikan seluruh soal memiliki jawaban.
+        // Jawaban kosong otomatis menjadi "Tidak ada jawaban."
+        const jawabanLengkap: Record<number, string> = {};
+
+        soal.forEach((item) => {
+            const value = jawabanRef.current[item.id] ?? '';
+
+            jawabanLengkap[item.id] = value.trim()
+                ? value
+                : 'Tidak ada jawaban.';
+        });
+
         router.post(
             siswa.kuis.store(modul.id).url,
-            { jawaban: jawabanRef.current },
+            { jawaban: jawabanLengkap },
             {
                 onError: () => {
                     submittedRef.current = false;
@@ -53,31 +67,44 @@ export default function SiswaKuisTake({
         );
     };
 
+    // Auto-submit ketika halaman menjadi tidak terlihat.
     useEffect(() => {
         const handleVisibilityChange = () => {
-            if (document.hidden) {
+            if (document.visibilityState === 'hidden') {
                 submit();
             }
         };
 
+        const handleWindowBlur = () => {
+            submit();
+        };
+
         document.addEventListener('visibilitychange', handleVisibilityChange);
 
-        return () =>
+        window.addEventListener('blur', handleWindowBlur);
+
+        return () => {
             document.removeEventListener(
                 'visibilitychange',
                 handleVisibilityChange,
             );
+
+            window.removeEventListener('blur', handleWindowBlur);
+        };
+        // submit menggunakan ref agar mendapatkan jawaban terbaru.
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
     return (
         <>
             <Head title={`Kuis - ${modul.nama_modul}`} />
+
             <div className="flex flex-1 flex-col gap-4 p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
                     <h1 className="text-xl font-semibold">
                         Kuis - {modul.nama_modul}
                     </h1>
+
                     <span className="bg-primary/10 text-primary rounded-full px-3 py-1 text-xs font-medium">
                         {terjawab} / {soal.length} terjawab
                     </span>
@@ -85,10 +112,12 @@ export default function SiswaKuisTake({
 
                 <div className="border-destructive/30 bg-destructive/5 flex items-start gap-3 rounded-lg border p-3">
                     <ShieldAlert className="text-destructive mt-0.5 size-5 shrink-0" />
+
                     <p className="text-destructive text-sm">
                         Jangan berpindah tab atau membuka aplikasi lain selama
-                        mengerjakan kuis. Kuis akan otomatis dikumpulkan jika
-                        kamu meninggalkan halaman ini.
+                        mengerjakan kuis. Jika halaman menjadi tidak terlihat,
+                        kuis akan otomatis dikumpulkan. Soal yang belum dijawab
+                        akan dianggap "Tidak ada jawaban.".
                     </p>
                 </div>
 
@@ -112,7 +141,9 @@ export default function SiswaKuisTake({
                         <Card
                             key={item.id}
                             className="animate-in fade-in-0 slide-in-from-bottom-1 fill-mode-backwards shadow-sm"
-                            style={{ animationDelay: `${index * 60}ms` }}
+                            style={{
+                                animationDelay: `${index * 60}ms`,
+                            }}
                         >
                             <CardHeader>
                                 <CardTitle className="flex items-center gap-2 text-base">
@@ -121,8 +152,10 @@ export default function SiswaKuisTake({
                                     </span>
                                     Soal {index + 1}
                                 </CardTitle>
+
                                 <p className="text-sm">{item.soal}</p>
                             </CardHeader>
+
                             <CardContent>
                                 <Textarea
                                     value={jawaban[item.id] ?? ''}
@@ -135,7 +168,6 @@ export default function SiswaKuisTake({
                                     placeholder="Tulis jawabanmu di sini"
                                     className="min-h-32"
                                     disabled={submitting}
-                                    required
                                 />
                             </CardContent>
                         </Card>
@@ -155,19 +187,21 @@ export default function SiswaKuisTake({
                 <div className="bg-background/80 animate-in fade-in-0 fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 backdrop-blur-sm duration-300">
                     <div className="relative flex size-16 items-center justify-center">
                         <span className="bg-primary/20 absolute inset-0 animate-ping rounded-full" />
+
                         <div className="bg-primary text-primary-foreground relative flex size-16 items-center justify-center rounded-full shadow-lg">
                             <Bot className="size-8" />
                         </div>
                     </div>
+
                     <div className="text-center">
                         <p className="text-base font-semibold">
                             Sedang mengumpulkan jawabanmu...
                         </p>
+
                         <p className="text-muted-foreground mt-1 max-w-xs text-sm">
-                            AI sedang membaca jawabanmu untuk bahan
-                            pertimbangan guru. Skor akan muncul setelah guru
-                            menilai. Mohon tunggu sebentar, jangan tutup
-                            halaman ini.
+                            AI sedang membaca jawabanmu untuk bahan pertimbangan
+                            guru. Skor akan muncul setelah guru menilai. Mohon
+                            tunggu sebentar.
                         </p>
                     </div>
                 </div>
@@ -179,7 +213,10 @@ export default function SiswaKuisTake({
 SiswaKuisTake.layout = (page: { modul: Modul }) => ({
     breadcrumbs: [
         { title: 'Modul', href: siswa.modul.index() },
-        { title: page.modul.nama_modul, href: siswa.modul.show(page.modul.id) },
+        {
+            title: page.modul.nama_modul,
+            href: siswa.modul.show(page.modul.id),
+        },
         { title: 'Kuis', href: siswa.kuis.create(page.modul.id) },
     ],
 });

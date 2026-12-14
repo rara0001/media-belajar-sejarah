@@ -27,9 +27,7 @@ export default function Welcome() {
                         </div>
 
                         <div>
-                            <h1 className="text-xl font-semibold">
-                                Media Belajar Sejarah
-                            </h1>
+                            <h1 className="text-xl font-semibold">Historia+</h1>
                             <p className="text-muted-foreground mt-2 text-sm">
                                 Platform belajar sejarah untuk guru dan siswa —
                                 baca modul, kerjakan kuis, dan pantau

@@ -29,9 +29,7 @@ export function SkorBadge({
 
     return (
         <Badge className={cn(scoreBadgeClass(skor, maks), className)}>
-            {label
-                ? `Skor ${skor}${maks !== 100 ? `/${maks}` : ''}`
-                : skor}
+            {label ? `Skor ${skor}${maks !== 100 ? `/${maks}` : ''}` : skor}
         </Badge>
     );
 }

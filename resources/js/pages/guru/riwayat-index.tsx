@@ -34,7 +34,7 @@ type DetailItem = {
     review_ai: string | null;
 };
 
-const SKOR_MAKS = 20;
+const SKOR_MAKS = 5;
 
 type Riwayat = {
     id: string;
@@ -103,7 +103,8 @@ export default function GuruRiwayatIndex({
         if (!value) return undefined;
         const angka = Number(value);
         if (Number.isNaN(angka)) return 'Skor harus berupa angka.';
-        if (angka > SKOR_MAKS) return `Skor tidak boleh lebih dari ${SKOR_MAKS}.`;
+        if (angka > SKOR_MAKS)
+            return `Skor tidak boleh lebih dari ${SKOR_MAKS}.`;
         if (angka < 0) return 'Skor tidak boleh kurang dari 0.';
         return undefined;
     };
@@ -256,9 +257,9 @@ export default function GuruRiwayatIndex({
                     <Alert>
                         <Info />
                         <AlertDescription>
-                            Skor maksimal untuk setiap soal adalah{' '}
-                            {SKOR_MAKS} poin. Skor akhir modul dihitung dari
-                            jumlah seluruh soal.
+                            Skor maksimal untuk setiap soal adalah {SKOR_MAKS}{' '}
+                            poin. Skor akhir modul dihitung dari jumlah seluruh
+                            soal.
                         </AlertDescription>
                     </Alert>
                     <form onSubmit={submitSkor} className="flex flex-col gap-4">

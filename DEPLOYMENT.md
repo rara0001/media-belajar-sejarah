@@ -36,6 +36,7 @@ ssh root@103.247.8.145
 ```
 
 Catatan keamanan:
+
 - Password root **tidak boleh** dikirim/disimpan di chat atau dokumen apa pun —
   hanya lewat SSH key yang sudah di-setup (`ssh-copy-id`).
 - Jangan expose port 8080 ke publik. Kalau butuh cek langsung ke container,
@@ -43,12 +44,12 @@ Catatan keamanan:
 
 ## 3. Struktur file penting di VPS
 
-| Path | Isi |
-|---|---|
-| `/opt/media-belajar-sejarah` | Clone repo (working tree, termasuk `.git`) |
+| Path                              | Isi                                                                                                       |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------- |
+| `/opt/media-belajar-sejarah`      | Clone repo (working tree, termasuk `.git`)                                                                |
 | `/opt/media-belajar-sejarah/.env` | Environment production (APP_URL, DB, OLLAMA, MAIL, dll) — **hanya ada di server, tidak pernah di-commit** |
-| `/etc/caddy/Caddyfile` | Konfigurasi reverse proxy + HTTPS |
-| `/etc/fstab` | Ada entry swap (`/swapfile`, `/swapfile2`) untuk bantu RAM 1GB saat build |
+| `/etc/caddy/Caddyfile`            | Konfigurasi reverse proxy + HTTPS                                                                         |
+| `/etc/fstab`                      | Ada entry swap (`/swapfile`, `/swapfile2`) untuk bantu RAM 1GB saat build                                 |
 
 ## 4. Langkah-langkah deploy perbaikan/update
 
@@ -59,11 +60,11 @@ Alur standar setiap kali ada perubahan kode yang perlu naik ke production:
 1. Kerjakan perubahan seperti biasa di local (`/Users/edward/Project/media-belajar-sejarah`).
 2. Pastikan test/lint lulus (`php artisan test`, `vendor/bin/pint`, `vendor/bin/phpstan analyse` bila relevan).
 3. Commit dan push ke `origin main`:
-   ```bash
-   git add <file-yang-berubah>
-   git commit -m "pesan commit"
-   git push origin main
-   ```
+    ```bash
+    git add <file-yang-berubah>
+    git commit -m "pesan commit"
+    git push origin main
+    ```
 4. Kalau diminta update juga ke repo mirror `rara0001/media-belajar-sejarah`
    (tanpa atribusi Claude/Edward): clone repo itu fresh ke direktori lain,
    kosongkan isinya, lalu timpa dengan snapshot HEAD repo utama via

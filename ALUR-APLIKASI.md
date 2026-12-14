@@ -1,6 +1,6 @@
-# Alur Aplikasi — Media Belajar Sejarah
+# Alur Aplikasi — Historia+
 
-Dokumen ini menjelaskan alur (flow) aplikasi Media Belajar Sejarah sesuai kondisi kode saat ini: Laravel 13 + Inertia.js + React (TypeScript), dua peran pengguna (**guru** dan **siswa**), dengan penilaian esai otomatis berbasis AI.
+Dokumen ini menjelaskan alur (flow) aplikasi Historia+ sesuai kondisi kode saat ini: Laravel 13 + Inertia.js + React (TypeScript), dua peran pengguna (**guru** dan **siswa**), dengan penilaian esai otomatis berbasis AI.
 
 ## 1. Ringkasan Peran
 
@@ -194,10 +194,10 @@ tampil empty state (ikon + pesan)
 
 ## 5. Struktur Data Kunci
 
-| Tabel/Sumber   | Isi                                                                                               | Catatan                                                                                                                                                            |
-| -------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| `modul`        | `id`, `nama_modul`, `urutan`                                                                      | Hanya metadata; **materi bacaan** ada di `resources/data/modul-materi.json` (di-load via `ModulContent`, di-cache)                                                 |
-| `kuis`         | `id_modul`, `soal`, `jawaban_ekspektasi`, `key_jawaban`                                           | Bank soal esai per modul; diisi awal dari `resources/data/kuis-evaluasi.json`, bisa diedit guru                                                                    |
+| Tabel/Sumber   | Isi                                                                                               | Catatan                                                                                                                                                                                                                                                             |
+| -------------- | ------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `modul`        | `id`, `nama_modul`, `urutan`                                                                      | Hanya metadata; **materi bacaan** ada di `resources/data/modul-materi.json` (di-load via `ModulContent`, di-cache)                                                                                                                                                  |
+| `kuis`         | `id_modul`, `soal`, `jawaban_ekspektasi`, `key_jawaban`                                           | Bank soal esai per modul; diisi awal dari `resources/data/kuis-evaluasi.json`, bisa diedit guru                                                                                                                                                                     |
 | `history_user` | `id_user`, `id_modul`, `id_kuis`, `jawaban` (nullable), `skor` (nullable), `review_ai` (nullable) | Satu baris = satu soal yang ditugaskan ke satu siswa. `jawaban IS NULL` = soal sudah diacak/ditugaskan tapi **belum dikumpulkan**. `skor IS NULL` (padahal `jawaban` sudah terisi) = sudah dikumpulkan tapi **belum dinilai guru**. Unique per `(id_user, id_kuis)` |
 
 Alasan `jawaban`/`skor` nullable: keduanya independen dan masing-masing menandai satu transisi status —
@@ -207,25 +207,25 @@ memisahkan "sudah dikumpulkan" dari "sudah dinilai guru". `review_ai` diisi otom
 
 ## 6. Ringkasan Route
 
-| Method           | Path                        | Nama Route                               | Halaman                      |
-| ---------------- | --------------------------- | ---------------------------------------- | ---------------------------- |
-| GET              | `/`                         | `home`                                   | Welcome                      |
-| GET/POST         | `/login`                    | `login` / `login.store`                  | Login                        |
-| GET/POST         | `/register`                 | `register` / `register.store`            | Register (selalu jadi siswa) |
-| GET/POST         | `/forgot-password`          | `password.request` / `password.email`    | Lupa password                |
-| GET/POST         | `/reset-password/{token}`   | `password.reset` / `password.update`     | Reset password               |
-| GET              | `/dashboard`                | `dashboard`                              | Redirect sesuai role         |
-| GET              | `/guru/kelola-kuis`         | `guru.modul.index`                       | Daftar modul (guru)          |
-| GET/PUT          | `/guru/kelola-kuis/{modul}` | `guru.modul.show` / `guru.modul.update`  | Kelola soal per modul        |
-| GET              | `/guru/riwayat-kuis`        | `guru.riwayat.index`                     | Riwayat semua siswa          |
-| PUT              | `/guru/riwayat-kuis/{idUser}/{idModul}` | `guru.riwayat.update`        | Input skor manual per soal   |
-| GET              | `/siswa/modul`              | `siswa.modul.index`                      | Daftar modul (siswa)         |
-| GET              | `/siswa/modul/{modul}`      | `siswa.modul.show`                       | Slide materi + review kuis   |
-| GET/POST         | `/siswa/modul/{modul}/kuis` | `siswa.kuis.create` / `siswa.kuis.store` | Ambil & submit kuis          |
-| GET              | `/siswa/riwayat`            | `siswa.riwayat.index`                    | Riwayat pribadi              |
-| GET              | `/siswa/riwayat/{modul}`    | `siswa.riwayat.show`                     | Detail riwayat per modul     |
-| GET/PATCH        | `/settings/profile`         | `profile.edit` / `.update`               | Pengaturan profil            |
-| GET              | `/settings/appearance`      | `appearance.edit`                        | Tema tampilan                |
+| Method    | Path                                    | Nama Route                               | Halaman                      |
+| --------- | --------------------------------------- | ---------------------------------------- | ---------------------------- |
+| GET       | `/`                                     | `home`                                   | Welcome                      |
+| GET/POST  | `/login`                                | `login` / `login.store`                  | Login                        |
+| GET/POST  | `/register`                             | `register` / `register.store`            | Register (selalu jadi siswa) |
+| GET/POST  | `/forgot-password`                      | `password.request` / `password.email`    | Lupa password                |
+| GET/POST  | `/reset-password/{token}`               | `password.reset` / `password.update`     | Reset password               |
+| GET       | `/dashboard`                            | `dashboard`                              | Redirect sesuai role         |
+| GET       | `/guru/kelola-kuis`                     | `guru.modul.index`                       | Daftar modul (guru)          |
+| GET/PUT   | `/guru/kelola-kuis/{modul}`             | `guru.modul.show` / `guru.modul.update`  | Kelola soal per modul        |
+| GET       | `/guru/riwayat-kuis`                    | `guru.riwayat.index`                     | Riwayat semua siswa          |
+| PUT       | `/guru/riwayat-kuis/{idUser}/{idModul}` | `guru.riwayat.update`                    | Input skor manual per soal   |
+| GET       | `/siswa/modul`                          | `siswa.modul.index`                      | Daftar modul (siswa)         |
+| GET       | `/siswa/modul/{modul}`                  | `siswa.modul.show`                       | Slide materi + review kuis   |
+| GET/POST  | `/siswa/modul/{modul}/kuis`             | `siswa.kuis.create` / `siswa.kuis.store` | Ambil & submit kuis          |
+| GET       | `/siswa/riwayat`                        | `siswa.riwayat.index`                    | Riwayat pribadi              |
+| GET       | `/siswa/riwayat/{modul}`                | `siswa.riwayat.show`                     | Detail riwayat per modul     |
+| GET/PATCH | `/settings/profile`                     | `profile.edit` / `.update`               | Pengaturan profil            |
+| GET       | `/settings/appearance`                  | `appearance.edit`                        | Tema tampilan                |
 
 ## 7. Konfigurasi Penilaian AI
 
